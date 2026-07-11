@@ -1,0 +1,51 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "url": {
+        "type": "string",
+        "title": "URL",
+        "description": "URL of the car listing"
+      },
+      "title": {
+        "type": "string",
+        "title": "Car Title",
+        "description": "Title of the car"
+      },
+      "subtitle": {
+        "type": "string",
+        "title": "Subtitle",
+        "description": "Car subtitle or short description"
+      },
+      "price": {
+        "type": "string",
+        "title": "Price",
+        "description": "Car price"
+      },
+      "details": {
+        "type": "array",
+        "title": "Details",
+        "description": "Car details (mileage, year, power, etc)",
+        "items": { "type": "string" }
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "url",
+          "title",
+          "subtitle",
+          "price",
+          "details"
+        ]
+      },
+      "display": {
+        "component": "table"
+      }
+    }
+  }
+}
